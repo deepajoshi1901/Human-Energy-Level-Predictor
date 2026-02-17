@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Human Energy Level Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2 class="logo">EnergyPredict</h2>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Energy Check</a></li>
+    <li><a href="#">Health Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <h1>Human Energy Level Predictor</h1>
+  <p>
+    This smart tool helps you understand your daily energy level
+    based on your sleep, screen time, hydration, mood, and physical activity.
+  </p>
+  <button class="main-btn">Check Your Energy</button>
+</header>
+
+<!-- MAIN CONTENT -->
+<section class="container">
+
+  <!-- INPUT CARD -->
+  <div class="card">
+    <h2>Daily Lifestyle Inputs</h2>
+    <p class="info">
+      Enter your daily habits honestly to get a realistic energy prediction.
+    </p>
+
+    <label>😴 Sleep Hours (0–10)</label>
+    <input type="range" min="0" max="10" id="sleep">
+
+    <label>📱 Screen Time (0–10)</label>
+    <input type="range" min="0" max="10" id="screen">
+
+    <label>💧 Water Intake (Glasses)</label>
+    <input type="number" id="water" placeholder="e.g. 7">
+
+    <label>🧠 Mood</label>
+    <select id="mood">
+      <option value="good">Good</option>
+      <option value="normal">Normal</option>
+      <option value="stress">Stressed</option>
+    </select>
+
+    <label>🏃 Physical Activity</label>
+    <select id="activity">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <button onclick="calculateEnergy()" class="card-btn">
+      Predict Energy
+    </button>
+  </div>
+
+  <!-- RESULT CARD -->
+  <div class="result" id="result">
+    <h2>Your Energy Result</h2>
+    <p class="energy-text" id="energyText">---</p>
+
+    <div class="bar">
+      <div class="fill" id="fill"></div>
+    </div>
+
+    <p class="suggestion" id="suggestion">
+      Fill the details and click predict to see your energy level.
+    </p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    © 2026 Human Energy Level Predictor  
+    <br>
+    Designed & Developed by Deep
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

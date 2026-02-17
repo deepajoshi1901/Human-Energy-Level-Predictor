@@ -1,0 +1,186 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:linear-gradient(120deg,#e8f5e9,#f1f8e9);
+  overflow-x:hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{
+  width:10px;
+}
+::-webkit-scrollbar-track{
+  background:#c8e6c9;
+}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(#43a047,#1b5e20);
+  border-radius:20px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 40px;
+  background:#1b5e20;
+  color:white;
+  animation:slideDown 1s;
+}
+.navbar ul{
+  display:flex;
+  gap:20px;
+}
+.navbar a{
+  color:white;
+  text-decoration:none;
+  position:relative;
+}
+.navbar a::after{
+  content:"";
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#a5d6a7;
+  left:0;
+  bottom:-5px;
+  transition:0.4s;
+}
+.navbar a:hover::after{
+  width:100%;
+}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding:70px 20px;
+  animation:fadeIn 2s;
+}
+.hero h1{
+  font-size:2.5rem;
+  animation:textPop 2s;
+}
+.hero p{
+  max-width:600px;
+  margin:15px auto;
+  animation:fadeUp 2.5s;
+}
+.main-btn{
+  margin-top:20px;
+  padding:12px 35px;
+  background:linear-gradient(#4caf50,#2e7d32);
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:0.4s;
+}
+.main-btn:hover{
+  transform:scale(1.1) rotate(-1deg);
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  display:flex;
+  gap:30px;
+  padding:40px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+/* ===== CARD ===== */
+.card,.result{
+  background:white;
+  padding:25px;
+  width:320px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  animation:cardSlide 1.2s;
+}
+.card:hover,.result:hover{
+  transform:translateY(-8px);
+  transition:0.4s;
+}
+
+.card h2,.result h2{
+  text-align:center;
+}
+.info{
+  font-size:14px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+label{
+  display:block;
+  margin-top:12px;
+}
+input,select{
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+}
+
+.card-btn{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  background:#43a047;
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:0.4s;
+}
+.card-btn:hover{
+  background:#1b5e20;
+  letter-spacing:1px;
+}
+
+/* ===== RESULT ===== */
+.energy-text{
+  font-size:2rem;
+  margin:10px 0;
+  animation:pulse 2s infinite;
+}
+.bar{
+  height:20px;
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  width:0%;
+  background:#4caf50;
+  transition:1.5s;
+}
+.suggestion{
+  margin-top:10px;
+  animation:fadeIn 2s;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#1b5e20;
+  color:white;
+  text-align:center;
+  padding:20px;
+  animation:fadeUp 2s;
+}
+
+/* ===== ANIMATIONS (15+) ===== */
+@keyframes slideDown{from{transform:translateY(-100%);}to{transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes cardSlide{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+@keyframes textPop{0%{letter-spacing:0;}100%{letter-spacing:2px;}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:700px){
+  .navbar{flex-direction:column;gap:10px;}
+  .hero h1{font-size:2rem;}
+}
